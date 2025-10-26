@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eletrônica Patoense</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>⚡ Eletrônica Patoense ⚡</h1>
+    <h4> Contato (99) 98480-8301</h4>
+  </header>
+
+  <nav>
+    <button onclick="mostrarMenu('cadastro')">Cadastro de Cliente</button>
+    <button onclick="mostrarMenu('nota')">Gerar Nota</button>
+    <button onclick="mostrarMenu('orcamento')">Gerar Orçamento</button>
+  </nav>
+
+  <!-- ===== MENU 1 - Cadastro ===== -->
+  <section id="cadastro" class="active">
+    <h2>Cadastro de Cliente</h2>
+    <form id="formCadastro">
+      <label>Nome:</label>
+      <input type="text" id="nome" required />
+
+      <label>Endereço:</label>
+      <input type="text" id="endereco" required />
+
+      <label>Telefone:</label>
+      <input type="text" id="telefone" required />
+
+      <label>Produto:</label>
+      <input type="text" id="produto" required />
+
+      <label>Descrição:</label>
+      <textarea id="descricao"></textarea>
+
+      <button type="button" class="action" onclick="salvarCadastro()">Salvar</button>
+    </form>
+
+    <div class="list" id="listaCadastros"></div>
+  </section>
+
+  <!-- ===== MENU 2 - Nota ===== -->
+  <section id="nota">
+    <h2>Gerar Nota de Serviço</h2>
+    <form id="formNota">
+      <label>Nome do Cliente:</label>
+      <input type="text" id="notaCliente" required />
+
+      <label>Produto:</label>
+      <input type="text" id="notaProduto" required />
+
+      <label>Garantia:</label>
+      <select id="notaGarantia">
+        <option value="3 meses">3 meses</option>
+        <option value="6 meses">6 meses</option>
+        <option value="1 ano">1 ano</option>
+      </select>
+
+      <label>Descrição do Serviço:</label>
+      <textarea id="notaDescricao"></textarea>
+
+      <label>Valor Total (R$):</label>
+      <input type="number" id="notaValor" step="0.01" required />
+
+      <button type="button" class="action" onclick="gerarNota()">Gerar Nota</button>
+    </form>
+
+    <div id="note-preview"></div>
+    <button id="btnImprimir" class="action" style="display:none;" onclick="imprimirNota()">Imprimir / Salvar PDF</button>
+    <button id="btnEnviarNota" class="action" style="display:none;" onclick="enviarNotaWhatsApp()">Enviar no WhatsApp</button>
+  </section>
+
+  <!-- ===== MENU 3 - Orçamento ===== -->
+  <section id="orcamento">
+    <h2>Gerar Orçamento</h2>
+    <form id="formOrcamento">
+      <label>Nome do Produto:</label>
+      <input type="text" id="orcProduto" required />
+
+      <label>Modelo:</label>
+      <input type="text" id="orcModelo" required />
+
+      <label>Descrição do Serviço:</label>
+      <textarea id="orcDescricao"></textarea>
+
+      <label>Valor Estimado (R$):</label>
+      <input type="number" id="orcValor" step="0.01" required />
+
+      <button type="button" class="action" onclick="gerarOrcamento()">Gerar Orçamento</button>
+    </form>
+
+    <div id="orcamento-preview"></div>
+    <button id="btnEnviarOrcamento" class="action" style="display:none;" onclick="enviarOrcamentoWhatsApp()">Enviar no WhatsApp</button>
+  </section>
+
+  <footer>
+    © <span>2025</span> - Eletrônica Patoense | Desenvolvido com estilo futurista
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
